@@ -1,0 +1,152 @@
+<div class="dashboard">
+  <!-- Hero Section -->
+  <section class="hero animate-fade-in-up stagger-1">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-greeting">{{ greeting() }}</span>
+        <h1 class="hero-title">
+          Welcome to <span class="gradient-text">CeraOne</span>
+        </h1>
+        <p class="hero-subtitle">
+          Your end-to-end network lifecycle platform. Plan, design, configure, order, and deploy — all in one place.
+        </p>
+      </div>
+      <div class="hero-visual">
+        <div class="signal-orb">
+          <div class="orb-ring ring-1"></div>
+          <div class="orb-ring ring-2"></div>
+          <div class="orb-ring ring-3"></div>
+          <div class="orb-core"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar animate-fade-in-up stagger-2">
+    @for (stat of overviewStats; track stat.label) {
+      <div class="stat-card">
+        <span class="stat-value">{{ stat.value }}</span>
+        <span class="stat-label">{{ stat.label }}</span>
+        <span class="stat-change up">↑ {{ stat.change }}</span>
+      </div>
+    }
+  </section>
+
+  <!-- Modules Grid -->
+  <section class="modules-section">
+    <div class="section-header animate-fade-in-up stagger-3">
+      <div>
+        <h2 class="section-title">Platform Modules</h2>
+        <p class="section-subtitle">The complete toolkit for network lifecycle management</p>
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active">Grid</button>
+        <button class="view-btn">List</button>
+      </div>
+    </div>
+
+    <div class="modules-grid">
+      @for (mod of modules; track mod.title; let i = $index) {
+        <div
+          class="module-card animate-fade-in-up"
+          [class]="'module-card animate-fade-in-up stagger-' + (i + 4)"
+          #cardEl
+          (mouseenter)="cardEl.classList.add('hovered')"
+          (mouseleave)="cardEl.classList.remove('hovered')"
+          [style.--glow-color]="mod.glowColor">
+
+          <div class="card-glow"></div>
+
+          <div class="card-header">
+            <div class="card-icon" [style.background]="mod.gradient">
+              <span>{{ mod.icon }}</span>
+            </div>
+            <span class="card-status" [class]="mod.status">
+              {{ mod.status === 'active' ? '● Active' : mod.status === 'beta' ? '◐ Beta' : '○ Coming Soon' }}
+            </span>
+          </div>
+
+          <h3 class="card-title">{{ mod.title }}</h3>
+          <span class="card-subtitle">{{ mod.subtitle }}</span>
+          <p class="card-description">{{ mod.description }}</p>
+
+          @if (mod.stats) {
+            <div class="card-stats">
+              @for (stat of mod.stats; track stat.label) {
+                <div class="card-stat">
+                  <span class="cs-value">{{ stat.value }}</span>
+                  <span class="cs-label">{{ stat.label }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="card-footer">
+            <button class="card-btn" [style.background]="mod.gradient">
+              {{ mod.status === 'coming' ? 'Notify Me' : 'Open Module' }}
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Activity & Workflow -->
+  <section class="bottom-section animate-fade-in-up stagger-10">
+    <div class="activity-panel">
+      <h3 class="panel-title">Recent Activity</h3>
+      <div class="activity-list">
+        @for (item of recentActivity; track item.text) {
+          <div class="activity-item">
+            <div class="activity-icon" [style.color]="item.color" [style.background]="item.color + '12'">
+              {{ item.icon }}
+            </div>
+            <div class="activity-content">
+              <span class="activity-text">{{ item.text }}</span>
+              <span class="activity-time">{{ item.time }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="workflow-panel">
+      <h3 class="panel-title">Your Workflow</h3>
+      <div class="workflow-steps">
+        <div class="wf-step completed">
+          <div class="wf-dot"></div>
+          <div class="wf-line"></div>
+          <div class="wf-info">
+            <span class="wf-label">Plan</span>
+            <span class="wf-desc">Link Budget & Area Planning</span>
+          </div>
+        </div>
+        <div class="wf-step completed">
+          <div class="wf-dot"></div>
+          <div class="wf-line"></div>
+          <div class="wf-info">
+            <span class="wf-label">Design</span>
+            <span class="wf-desc">Topology & Configuration</span>
+          </div>
+        </div>
+        <div class="wf-step active">
+          <div class="wf-dot"></div>
+          <div class="wf-line"></div>
+          <div class="wf-info">
+            <span class="wf-label">Order</span>
+            <span class="wf-desc">BOM & Salesforce Integration</span>
+          </div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-dot"></div>
+          <div class="wf-info">
+            <span class="wf-label">Deploy</span>
+            <span class="wf-desc">Installation & Monitoring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

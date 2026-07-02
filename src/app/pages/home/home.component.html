@@ -1,0 +1,243 @@
+<div class="home-page">
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" [class.scrolled]="scrolled()">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <svg viewBox="0 0 32 32" class="nav-logo">
+          <defs>
+            <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c93545"/>
+              <stop offset="100%" stop-color="#e05565"/>
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="12" fill="none" stroke="url(#navGrad)" stroke-width="2" opacity="0.3"/>
+          <circle cx="16" cy="16" r="7" fill="none" stroke="url(#navGrad)" stroke-width="2" opacity="0.6"/>
+          <circle cx="16" cy="16" r="3" fill="url(#navGrad)"/>
+          <path d="M22 10 Q26 16 22 22" fill="none" stroke="url(#navGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+        <span class="nav-brand-text">Cera<span class="accent">One</span></span>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#modules">Our Products</a>
+
+        <div class="nav-item">
+          <button type="button" class="nav-link nav-trigger" aria-haspopup="true">
+            Services
+            <svg class="chev" width="11" height="11" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown" role="menu">
+            <a class="nav-dd-item" routerLink="/lbc" role="menuitem">
+              <span class="dd-title">LBC</span>
+              <span class="dd-sub">Link Budget Calculator</span>
+            </a>
+            <a class="nav-dd-item" href="#" role="menuitem">
+              <span class="dd-title">Planner</span>
+              <span class="dd-sub">Area &amp; interference planning</span>
+            </a>
+            <a class="nav-dd-item" href="#" role="menuitem">
+              <span class="dd-title">Runner</span>
+              <span class="dd-sub">Deployment &amp; commissioning</span>
+            </a>
+            <a class="nav-dd-item" href="#" role="menuitem">
+              <span class="dd-title">Configurator</span>
+              <span class="dd-sub">Equipment &amp; BOM builder</span>
+            </a>
+          </div>
+        </div>
+
+        <a class="nav-link" href="#">Pricing</a>
+        <a class="nav-link" href="#">Support</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-btn" (click)="themeService.toggle()">
+          @if (themeService.preference() === 'dark') { <span>☾</span> }
+          @else if (themeService.preference() === 'light') { <span>☀</span> }
+          @else { <span>◐</span> }
+        </button>
+        <a class="nav-cta-outline" href="#">Sign In</a>
+        <a class="nav-cta" href="#">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-radial"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Now part of the Ceragon product family
+      </div>
+
+      <h1 class="hero-title">
+        One platform.<br/>
+        The <span class="hero-highlight">union</span> of your entire<br/>
+        <span class="hero-highlight">network lifecycle.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        From signal planning to live deployment, CeraOne unifies every Ceragon
+        tool and every site into a single connected workspace — one network,
+        managed end to end.
+      </p>
+
+      <div class="hero-visual">
+        <app-hero-radio />
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="#">
+          Talk to Sales
+          <span class="btn-arrow">→</span>
+        </a>
+        <a class="btn-secondary" href="#">
+          Watch Demo
+          <span class="btn-icon">▶</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UNIFY / TOOL NETWORK ===== -->
+  <section class="unify" id="platform">
+    <div class="section-inner">
+      <span class="section-label" [appReveal]="0">One connected platform</span>
+      <h2 class="section-heading" [appReveal]="0.05">Every tool, unified around your link</h2>
+      <p class="section-desc" [appReveal]="0.1">
+        Each module plugs into the same workspace. Hover any tool to see what it does —
+        then watch two endpoints become one live, managed link.
+      </p>
+
+      <div [appReveal]="0.15">
+        <app-tool-network />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JOURNEY ===== -->
+  <section class="journey" id="journey">
+    <div class="section-inner">
+      <span class="section-label" [appReveal]="0">How it works</span>
+      <h2 class="section-heading" [appReveal]="0.05">From first calculation to live network</h2>
+      <p class="section-desc" [appReveal]="0.1">
+        Watch the network build itself — five integrated stages, from a single planned
+        link to a live, monitored mesh, with zero tool-switching.
+      </p>
+
+      <app-lifecycle-flow />
+    </div>
+  </section>
+
+  <!-- ===== MODULES ===== -->
+  <section class="modules" id="modules">
+    <div class="section-inner">
+      <span class="section-label" [appReveal]="0">Platform</span>
+      <h2 class="section-heading" [appReveal]="0.05">Six modules. One workspace.</h2>
+      <p class="section-desc" [appReveal]="0.1">
+        Each module is powerful on its own — together they eliminate the gaps between planning, procurement, and deployment.
+      </p>
+
+      <div class="modules-grid">
+        @for (mod of modules; track mod.title; let i = $index) {
+          <div class="mod-card" #modCard [appReveal]="i * 0.06"
+               (mouseenter)="modCard.classList.add('hovered')"
+               (mouseleave)="modCard.classList.remove('hovered')">
+            <div class="mod-glow" [style.--mod-color]="mod.gradient"></div>
+            <div class="mod-header">
+              <div class="mod-icon" [style.background]="mod.gradient">{{ mod.icon }}</div>
+              <span class="mod-tag">{{ mod.tag }}</span>
+            </div>
+            <h3 class="mod-title">{{ mod.title }}</h3>
+            <p class="mod-desc">{{ mod.desc }}</p>
+            <div class="mod-link">
+              Learn more <span class="mod-arrow">→</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats" id="stats">
+    <div class="section-inner">
+      <div class="stats-grid">
+        @for (stat of stats; track stat.label; let i = $index) {
+          <div class="stat-block" [appReveal]="i * 0.08">
+            <span class="stat-val" [appCountUp]="stat.num" [suffix]="stat.suffix" [decimals]="stat.decimals"></span>
+            <span class="stat-lbl">{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="section-inner">
+      <div class="cta-card">
+        <div class="cta-orb">
+          <div class="cta-ring r1"></div>
+          <div class="cta-ring r2"></div>
+          <div class="cta-core"></div>
+        </div>
+        <h2 class="cta-heading">Ready to unify your network workflow?</h2>
+        <p class="cta-text">
+          Start with a free link budget calculation and see how CeraOne connects every step.
+        </p>
+        <div class="cta-actions">
+          <a class="btn-primary" href="#">Get Started Free <span class="btn-arrow">→</span></a>
+          <a class="btn-secondary" href="#">Talk to Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="section-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <circle cx="16" cy="16" r="12" fill="none" stroke="#c93545" stroke-width="2" opacity="0.3"/>
+            <circle cx="16" cy="16" r="7" fill="none" stroke="#c93545" stroke-width="2" opacity="0.6"/>
+            <circle cx="16" cy="16" r="3" fill="#c93545"/>
+          </svg>
+          <span class="footer-brand-text">Cera<span class="accent">One</span></span>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="fc-title">Product</span>
+            <a href="#">Link Budget</a>
+            <a href="#">Area Planner</a>
+            <a href="#">Topology</a>
+            <a href="#">Configurator</a>
+          </div>
+          <div class="footer-col">
+            <span class="fc-title">Company</span>
+            <a href="#">About Ceragon</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-col">
+            <span class="fc-title">Resources</span>
+            <a href="#">Documentation</a>
+            <a href="#">API Reference</a>
+            <a href="#">Support</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Ceragon Networks. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</div>

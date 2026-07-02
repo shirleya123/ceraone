@@ -1,1 +1,195 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+/* ============================================
+   CERAONE DESIGN SYSTEM — Ceragon Brand
+   Elegant crimson red, never aggressive
+   ============================================ */
+
+:root {
+  /* Core brand — refined Ceragon red */
+  --cera-primary: #c93545;
+  --cera-primary-light: #e05565;
+  --cera-primary-dark: #a12a38;
+  --cera-primary-rgb: 201, 53, 69;
+  --cera-accent: #d4a054;
+  --cera-accent-rgb: 212, 160, 84;
+
+  /* Light theme */
+  --bg-primary: #f9f8f7;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f3f1ef;
+  --bg-sidebar: #1a1215;
+  --text-primary: #1a1215;
+  --text-secondary: #5c4f52;
+  --text-tertiary: #9a8e91;
+  --border-color: #e8e3e0;
+  --border-subtle: #f3f1ef;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --card-shadow: 0 1px 3px rgba(26,18,21,0.05), 0 4px 12px rgba(26,18,21,0.03);
+  --card-shadow-hover: 0 4px 16px rgba(26,18,21,0.07), 0 8px 32px rgba(201,53,69,0.06);
+  --glow-primary: rgba(201, 53, 69, 0.1);
+  --glow-accent: rgba(212, 160, 84, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #110d0e;
+  --bg-secondary: #1a1215;
+  --bg-tertiary: #241c1f;
+  --bg-sidebar: #0c0809;
+  --text-primary: #f3eeef;
+  --text-secondary: #a39598;
+  --text-tertiary: #6e5f63;
+  --border-color: #2e2326;
+  --border-subtle: #241c1f;
+  --glass-bg: rgba(26, 18, 21, 0.6);
+  --glass-border: rgba(46, 35, 38, 0.5);
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+  --card-shadow-hover: 0 4px 16px rgba(0,0,0,0.4), 0 8px 32px rgba(201, 53, 69, 0.08);
+  --glow-primary: rgba(201, 53, 69, 0.18);
+  --glow-accent: rgba(212, 160, 84, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-tertiary); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes wave-flow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+@for $i from 1 through 12 {
+  .stagger-#{$i} {
+    animation-delay: #{$i * 0.08}s;
+  }
+}
+
+/* ============================================
+   LBC — mmW Link Budget Calculator
+   Scoped theme + base building blocks
+   ============================================ */
+.lbc-root {
+  --navy: #0f2d4a; --navy2: #1a3f5c; --navy3: #234d6e;
+  --blue: #2563eb; --blue-l: #dbeafe; --blue-m: #93c5fd;
+  --sl: #f1f5f9; --sll: #f8fafc; --border: #cbd5e1; --border-l: #e2e8f0;
+  --green: #059669; --green-l: #d1fae5; --green-d: #065f46;
+  --amber: #d97706; --amber-l: #fef3c7; --red: #dc2626; --red-l: #fee2e2;
+  --white: #ffffff; --teal: #0891b2; --teal-l: #cffafe; --teal-d: #155e75;
+  --text: #0f172a; --text2: #334155; --text3: #64748b;
+  --bg: #f8fafc; --card-bg: #ffffff; --hdr-from: #0f2d4a; --hdr-to: #1a3f5c;
+  --chart-grid: rgba(0,0,0,.07); --chart-txt: #475569;
+
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.app-dark .lbc-root,
+.lbc-root.lbc-dark {
+  --navy: #e2e8f0; --navy2: #cbd5e1; --navy3: #94a3b8;
+  --blue: #60a5fa; --blue-l: #1e3a5f; --blue-m: #1d4ed8;
+  --sl: #1e293b; --sll: #0f172a; --border: #334155; --border-l: #1e293b;
+  --green: #34d399; --green-l: #064e3b; --green-d: #a7f3d0;
+  --amber: #fbbf24; --amber-l: #451a03; --red: #f87171; --red-l: #450a0a;
+  --white: #1e293b; --teal: #22d3ee; --teal-l: #0c4a6e; --teal-d: #a5f3fc;
+  --text: #f1f5f9; --text2: #cbd5e1; --text3: #94a3b8;
+  --bg: #0f172a; --card-bg: #1e293b; --hdr-from: #0a1628; --hdr-to: #0f2d4a;
+  --chart-grid: rgba(255,255,255,.15); --chart-txt: #e2e8f0;
+}
+
+.lbc-root {
+  .lbc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-l);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15,45,74,.06), 0 6px 18px rgba(15,45,74,.04);
+    overflow: hidden;
+  }
+  .card-hdr {
+    background: linear-gradient(90deg, var(--hdr-from), var(--hdr-to));
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    letter-spacing: .01em;
+  }
+  .sec-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(90deg, var(--hdr-from), var(--hdr-to));
+    color: #e2e8f0;
+    padding: 11px 16px;
+  }
+  .sec-hdr-title { font-size: 13.5px; font-weight: 600; }
+  .card-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+
+  .fld { display: flex; flex-direction: column; gap: 5px; }
+  .lbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .hint { font-size: 10px; color: var(--text3); }
+
+  /* Make PrimeNG controls fill the field width */
+  .fld .p-select,
+  .fld .p-inputnumber,
+  .fld .p-inputnumber-input,
+  .fld .p-togglebutton { width: 100%; }
+  .p-inputnumber-input { width: 100%; }
+}

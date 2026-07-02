@@ -1,0 +1,205 @@
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+
+  &.collapsed {
+    width: 72px;
+    .sidebar-header { padding: 20px 0; justify-content: center; }
+    .sidebar-nav { padding: 0 10px; }
+    .nav-item { justify-content: center; padding: 12px; }
+    .nav-icon { margin-right: 0; }
+    .sidebar-footer { padding: 16px 10px; }
+    .collapse-btn { justify-content: center; }
+  }
+}
+
+.sidebar-header {
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark { width: 36px; height: 36px; flex-shrink: 0; }
+
+.logo-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px rgba(201, 53, 69, 0.35));
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  animation: slide-in-right 0.3s ease;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f3eeef;
+  letter-spacing: -0.02em;
+}
+
+.brand-accent { color: #c93545; }
+
+.brand-sub {
+  font-size: 10px;
+  color: #6e5f63;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.sidebar-wave {
+  padding: 0 20px;
+  height: 1px;
+  position: relative;
+  margin-bottom: 8px;
+
+  .wave-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 53, 69, 0.35), transparent);
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(201, 53, 69, 0.7), transparent);
+      animation: wave-flow 3s linear infinite;
+    }
+  }
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  text-align: left;
+  width: 100%;
+
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: #c93545;
+    border-radius: 0 2px 2px 0;
+    transition: height 0.2s ease;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+    .nav-icon { color: #e05565; transform: scale(1.1); }
+    .nav-label { color: #e8e3e0; }
+  }
+
+  &.active {
+    background: rgba(201, 53, 69, 0.08);
+    .nav-indicator { height: 24px; }
+    .nav-icon { color: #e05565; text-shadow: 0 0 10px rgba(201, 53, 69, 0.4); }
+    .nav-label { color: #f3eeef; font-weight: 500; }
+    .nav-desc { color: #6e5f63; }
+  }
+}
+
+.nav-icon {
+  font-size: 18px;
+  color: #6e5f63;
+  margin-right: 12px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.nav-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  animation: fadeIn 0.2s ease;
+}
+
+.nav-label {
+  font-size: 13px;
+  color: #a39598;
+  font-weight: 400;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-desc {
+  font-size: 10px;
+  color: #5c4f52;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  background: rgba(201, 53, 69, 0.15);
+  color: #e05565;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.collapse-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #6e5f63;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 12px;
+  transition: all 0.2s;
+
+  &:hover { background: rgba(255, 255, 255, 0.04); color: #a39598; }
+}
+
+.collapse-icon {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+  &.rotated { transform: rotate(180deg); }
+}
+
+.collapse-text { animation: fadeIn 0.2s ease; }
